@@ -1,0 +1,10 @@
+[project]
+name = "smarthome"
+version = "0.1.0"
+description = "A program to control my door lock using face recognition and computer vision."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+	"smartrent-py",
+	"face-recognition"
+]
