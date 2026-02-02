@@ -13,3 +13,4 @@ wheels/
 # Project artifacts
 encodings/*
 images/*
+captures/*
