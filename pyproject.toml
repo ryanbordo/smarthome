@@ -5,6 +5,15 @@ description = "A program to control my door lock using face recognition and comp
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-	"smartrent-py",
-	"face-recognition"
+    "smartrent-py",
+    "face-recognition",
+    "face-recognition-models",
+    "opencv-python",
+    "setuptools",
 ]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+smarthome = "smarthome.main:main"
