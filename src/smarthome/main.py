@@ -4,6 +4,7 @@ import logging
 import cv2
 import time
 import getpass
+import asyncio
 
 from .faces import is_image_match
 
@@ -22,9 +23,10 @@ def _get_lock(api):
 
     return locks[0]
 
-def capture_image(cap):
+async def capture_image(cap):
+    loop = asyncio.get_event_loop()
     while True:
-        ret, frame = cap.read()
+        ret, frame = await loop.run_in_executor(None, cap.read)
         if ret:
             return frame
 
@@ -36,11 +38,11 @@ async def run_loop(lock):
         if not cap.isOpened():
             logger.error("Failed to open primary capture device")
             exit(1)
-        time.sleep(1)
+        await asyncio.sleep(1)
 
         while True:
             locked = lock.get_locked()
-            image = capture_image(cap)
+            image = await capture_image(cap)
             is_match = is_image_match(image)
             if is_match == locked:
                 logger.info(f"Found a face match. Door is being {'locked' if not locked else 'unlocked'}")
@@ -48,7 +50,7 @@ async def run_loop(lock):
                 locked = not locked
                 logger.info(f"Door is now {'locked' if locked else 'unlocked'}")
 
-            time.sleep(1)
+            await asyncio.sleep(1)
     finally:
         cap.release()
 
